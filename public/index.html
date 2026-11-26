@@ -23,25 +23,114 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.5; min-height: 100vh; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
 
     .header { background: var(--card-bg); border-bottom: 1px solid var(--border); }
-    .header-inner { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-    .header-title { font-weight: 800; font-size: 1.05rem; color: var(--text-primary); letter-spacing: -0.01em; }
-    .footer { text-align: center; padding: 2rem 1.5rem; color: var(--text-muted); font-size: 0.8125rem; display: flex; justify-content: center; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .header-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.8125rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
     .footer a { color: var(--text-muted); text-decoration: underline; font-weight: 400; }
     .footer a:hover { color: var(--text-secondary); }
-    .footer-link-btn { background: none; border: none; padding: 0; color: var(--text-muted); text-decoration: underline; font-weight: 400; font-size: 0.8125rem; font-family: 'Inter', sans-serif; cursor: pointer; }
+    .footer-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text-muted);
+      text-decoration: underline;
+      font-weight: 400;
+      font-size: 0.8125rem;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+    }
     .footer-link-btn:hover { color: var(--text-secondary); }
 
-    .legal-backdrop { position: fixed; inset: 0; background: rgba(11, 16, 25, 0.5); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 1000; }
+    .legal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 16, 25, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
     .legal-backdrop.open { display: flex; }
-    .legal-modal { width: 100%; max-width: 680px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; padding: 0; }
-    .legal-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--border); background: var(--card-bg); }
+    .legal-modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 0;
+    }
+    .legal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--card-bg);
+    }
     .legal-title { font-weight: 800; font-size: 1.05rem; color: var(--dark); }
-    .legal-close-btn { width: 1.75rem; height: 1.75rem; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid transparent; border-radius: 6px; color: var(--text-secondary); font-size: 1.15rem; line-height: 1; font-family: 'Inter', sans-serif; cursor: pointer; }
+    .legal-close-btn {
+      width: 1.75rem;
+      height: 1.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      line-height: 1;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+    }
     .legal-close-btn:hover { background: var(--hover); color: var(--dark); border-color: var(--border); }
-    .legal-body { padding: 1.1rem 1.15rem 1.25rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.9rem; color: var(--text-primary); background: var(--card-bg); }
+    .legal-body {
+      padding: 1.1rem 1.15rem 1.25rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background: var(--card-bg);
+    }
     .legal-body h3 { font-size: 0.92rem; font-weight: 750; color: var(--dark); margin-top: 0.25rem; }
     .legal-body p { color: var(--text-secondary); line-height: 1.55; }
 
@@ -50,18 +139,49 @@
     .hero-title { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.01em; color: var(--dark); }
     .hero-sub { color: var(--text-secondary); font-size: 0.95rem; }
 
-    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.05rem; box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08); }
-    .card-title { font-weight: 750; font-size: 1rem; margin: 0 0 0.5rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-    .pill { display: inline-flex; align-items: center; gap: 0.3rem; background: rgba(123, 60, 236, 0.1); color: var(--text-primary); border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.8rem; font-weight: 650; border: 1px solid var(--border); }
-    .pill .label { color: var(--text-secondary); font-weight: 650; font-size: 0.78rem; }
-    .pill-muted { background: #F3F4F6; color: var(--text-secondary); border-color: #E5E7EB; font-weight: 500; }
-    .pill-muted .label { color: var(--text-muted); font-weight: 500; }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.05rem;
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
+    }
+    .card-title {
+      font-weight: 750;
+      font-size: 1rem;
+      margin: 0 0 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
 
     .scan-card { margin-top: 1rem; }
     .scan-form { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
-    .titles-search { flex: 1 1 260px; width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); font: inherit; background: #fff; outline: none; }
+    .titles-search {
+      flex: 1 1 260px;
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font: inherit;
+      background: #fff;
+      outline: none;
+    }
     .titles-search:focus { border-color: var(--purple); }
-    .select-ui { width: 100%; padding: 0.65rem 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9rem; font-family: 'Inter', sans-serif; background: #ffffff; color: #111827; outline: none; }
+    .select-ui {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #111827;
+      outline: none;
+    }
     .select-ui:focus { border-color: var(--purple); }
 
     .session-btn {
@@ -88,22 +208,119 @@
     .scan-status:empty { display: none; }
     .scan-status.error { color: #b91c1c; font-weight: 600; }
 
+    /* Manual HTML / WP-CLI JSON Fallback */
+    .manual-fallback {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid #e5e7eb;
+    }
+    .manual-toggle-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 650;
+      font-family: 'Inter', sans-serif;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .manual-toggle-btn:hover { color: var(--text-primary); }
+    .manual-panel {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fafbfc;
+    }
+    .manual-panel.open { display: flex; flex-direction: column; gap: 0.65rem; }
+    .manual-help { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; }
+    .manual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+    }
+    .manual-field { display: flex; flex-direction: column; gap: 0.25rem; }
+    .manual-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+    .manual-textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+    }
+    .manual-textarea:focus { border-color: var(--purple); }
+    .manual-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+
     /* Profile Card pattern for Audit Summary */
     .profile-card { margin-top: 1rem; padding: 0; overflow: hidden; }
-    .profile-header { display: flex; gap: 0.85rem; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 0.95rem 1.05rem; border-bottom: 1px solid #e5e7eb; }
+    .profile-header {
+      display: flex;
+      gap: 0.85rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 0.95rem 1.05rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
     .profile-info { flex: 1; min-width: 200px; }
-    .profile-name { font-weight: 750; font-size: 1.1rem; color: var(--text-primary); line-height: 1.25; word-break: break-all; }
+    .profile-name {
+      font-weight: 750;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      line-height: 1.25;
+      word-break: break-all;
+    }
     .profile-sub { color: var(--text-secondary); font-size: 0.82rem; margin-top: 0.2rem; }
     .profile-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
-    .profile-main { display: flex; gap: 2rem; padding: 1.15rem 1.05rem; border-bottom: 1px solid #e5e7eb; align-items: flex-start; flex-wrap: wrap; }
+    .profile-main {
+      display: flex;
+      gap: 2rem;
+      padding: 1.15rem 1.05rem;
+      border-bottom: 1px solid #e5e7eb;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
     .profile-key-stat { display: flex; flex-direction: column; gap: 0.2rem; }
-    .profile-key-stat-label { font-size: 0.7rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .profile-key-stat-label {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
     .profile-key-stat-value { font-size: 1.75rem; font-weight: 800; line-height: 1.1; color: #7B3CEC; }
     .profile-key-stat-value.dark { color: var(--dark); }
     .profile-key-stat-value.success { color: #059669; }
-    .profile-secondary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.85rem; padding: 0.95rem 1.05rem; background: #fafbfc; }
+    .profile-secondary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.85rem;
+      padding: 0.95rem 1.05rem;
+      background: #fafbfc;
+    }
     .profile-metric { display: flex; flex-direction: column; gap: 0.15rem; }
-    .profile-metric-label { font-size: 0.7rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+    .profile-metric-label {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
     .profile-metric-value { font-size: 0.95rem; font-weight: 750; color: var(--text-primary); }
 
     /* Tabs Card pattern */
@@ -180,8 +397,18 @@
     .session-sub { color: var(--text-secondary); font-size: 0.84rem; margin-top: 0.2rem; }
     .session-meta { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
 
-    .tag { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.22rem 0.5rem; border-radius: 4px; border: 1px solid #d1d5db; background: #ffffff; font-size: 0.76rem; color: #111827; font-weight: 650; }
-    .tag.strong { background: #7B3CEC; color: #ffffff; border-color: #7B3CEC; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.22rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      font-size: 0.76rem;
+      color: #111827;
+      font-weight: 650;
+    }
     .tag.sev-critical { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
     .tag.sev-high { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
     .tag.sev-moderate { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
@@ -200,7 +427,12 @@
     }
     .session-stat { display: flex; flex-direction: column; gap: 0.2rem; }
     .session-stat-text { font-size: 0.88rem; color: var(--text-primary); line-height: 1.45; }
-    .session-stat-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--text-secondary); word-break: break-all; }
+    .session-stat-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
 
     .session-actions {
       display: flex;
@@ -289,7 +521,15 @@
       overflow-x: auto;
     }
 
-    .empty-msg { padding: 1.5rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem; border: 1px dashed var(--border); border-radius: 10px; background: #fafbfc; }
+    .empty-msg {
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: #fafbfc;
+    }
   </style>
 </head>
 <body>
@@ -318,6 +558,39 @@
         <button type="submit" id="runAuditBtn" class="session-btn primary">Run Audit</button>
       </form>
       <div id="scanStatus" class="scan-status" role="status" aria-live="polite"></div>
+
+      <div class="manual-fallback">
+        <button type="button" id="toggleManualBtn" class="manual-toggle-btn" aria-expanded="false" aria-controls="manualFallbackPanel">
+          Manual HTML / WP-CLI JSON Fallback
+        </button>
+        <div id="manualFallbackPanel" class="manual-panel">
+          <p class="manual-help">
+            Use this fallback when a target site or CORS proxy blocks browser fetches. Paste page HTML, WP-CLI JSON output (<code>wp plugin list --format=json</code> / <code>wp theme list --format=json</code>), or specify WordPress and PHP versions directly.
+          </p>
+          <div class="manual-grid">
+            <div class="manual-field">
+              <label for="manualWpInput" class="manual-label">WordPress Version (Optional)</label>
+              <input type="text" id="manualWpInput" class="titles-search" placeholder="e.g., 6.7.1" />
+            </div>
+            <div class="manual-field">
+              <label for="manualPhpInput" class="manual-label">PHP Version (Optional)</label>
+              <input type="text" id="manualPhpInput" class="titles-search" placeholder="e.g., 8.2.26" />
+            </div>
+          </div>
+          <div class="manual-field">
+            <label for="manualPayloadTextarea" class="manual-label">HTML Source or WP-CLI JSON</label>
+            <textarea
+              id="manualPayloadTextarea"
+              class="manual-textarea"
+              placeholder='Paste HTML source OR WP-CLI JSON such as [{"name":"contact-form-7","version":"5.9.8","status":"active"}]'
+            ></textarea>
+          </div>
+          <div class="manual-actions">
+            <button type="button" id="runManualAuditBtn" class="session-btn primary">Analyze Manual Input</button>
+            <button type="button" id="clearManualBtn" class="session-btn">Clear</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <div id="resultsRegion" style="display:none;">
@@ -441,8 +714,8 @@
   </main>
 
   <footer class="footer">
+    <a href="https://sorsax.dev" target="_blank" rel="noopener noreferrer">Sorsax</a>
     <span>&copy; 2026</span>
-        <a href="https://sorsax.dev" target="_blank" rel="noopener noreferrer">Sorsax</a>
     <span>&middot;</span>
     <button type="button" id="openPrivacyBtn" class="footer-link-btn">Privacy Policy</button>
     <span>&middot;</span>
@@ -480,6 +753,14 @@
       const scanStatus = document.getElementById("scanStatus");
       const resultsRegion = document.getElementById("resultsRegion");
 
+      const toggleManualBtn = document.getElementById("toggleManualBtn");
+      const manualFallbackPanel = document.getElementById("manualFallbackPanel");
+      const manualWpInput = document.getElementById("manualWpInput");
+      const manualPhpInput = document.getElementById("manualPhpInput");
+      const manualPayloadTextarea = document.getElementById("manualPayloadTextarea");
+      const runManualAuditBtn = document.getElementById("runManualAuditBtn");
+      const clearManualBtn = document.getElementById("clearManualBtn");
+
       const summaryDomain = document.getElementById("summaryDomain");
       const summaryTimestamp = document.getElementById("summaryTimestamp");
       const statTotalIssues = document.getElementById("statTotalIssues");
@@ -507,16 +788,16 @@
             <h3>No Data Collection</h3>
             <p>No data is collected, logged, transmitted to an application backend, or stored in analytics systems by this website. There is no server-side database or tracking telemetry operated by this tool.</p>
             <h3>Client-Side Execution</h3>
-            <p>All URL parsing, version detection, CVSS ranking, and Markdown report generation execute locally inside your browser. When you initiate a scan, your browser makes direct network requests to the target site you enter, the public WPVulnerability API (https://api.wpvulnerability.com), and any CORS proxy endpoint you choose to use to retrieve cross-origin responses.</p>
+            <p>All URL parsing, version detection, CVSS ranking, and Markdown report generation execute locally inside your browser. When you initiate a scan, your browser makes requests to your deployment's helper endpoint (if present), CORS proxy fallbacks, and the public WPVulnerability API (https://api.wpvulnerability.com).</p>
             <h3>Third-Party Endpoints</h3>
-            <p>Requests sent to external hosts or CORS proxies are governed by those respective third parties' own privacy practices. Avoid scanning sensitive or internal URLs through third-party proxies if you do not want those intermediaries to handle the request.</p>
+            <p>Requests sent to external hosts or CORS proxies are governed by those respective third parties' own privacy practices. Use the Manual HTML / WP-CLI JSON Fallback if you prefer not to route target requests through external proxies.</p>
           `,
         },
         terms: {
           title: "Terms of Service",
           html: `
             <h3>No Data Collection &amp; Local Operation</h3>
-            <p>This application operates entirely client-side without collecting or retaining user data, target URLs, or scan results.</p>
+            <p>This application operates without collecting or retaining user data, target URLs, or scan results.</p>
             <h3>Authorized Use Only</h3>
             <p>You agree to use this audit tool solely on websites and systems that you own or have explicit authorization to inspect. You are solely responsible for complying with applicable laws, network policies, and terms of any target host or third-party service.</p>
             <h3>No Warranty &amp; Non-Affiliation</h3>
@@ -547,6 +828,17 @@
         if (e.key === "Escape" && legalBackdrop.classList.contains("open")) {
           closeLegalModal();
         }
+      });
+
+      toggleManualBtn.addEventListener("click", () => {
+        const isOpen = manualFallbackPanel.classList.toggle("open");
+        toggleManualBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      clearManualBtn.addEventListener("click", () => {
+        manualWpInput.value = "";
+        manualPhpInput.value = "";
+        manualPayloadTextarea.value = "";
       });
 
       const tabVulnCount = document.getElementById("tabVulnCount");
@@ -584,7 +876,7 @@
       }
 
       function normalizeUrl(raw) {
-        let trimmed = raw.trim();
+        let trimmed = String(raw || "").trim();
         if (!trimmed) throw new Error("Please enter a valid target URL.");
         if (!/^https?:\/\//i.test(trimmed)) {
           trimmed = "https://" + trimmed;
@@ -593,49 +885,123 @@
         return `${parsed.protocol}//${parsed.host}`;
       }
 
-      async function fetchWithCorsFallback(targetUrl, timeoutMs = 12000) {
-        const candidates = [
-          `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+      function headersToMap(rawHeaders) {
+        const map = new Map();
+        if (!rawHeaders) return map;
+        if (typeof rawHeaders.forEach === "function") {
+          rawHeaders.forEach((val, key) => {
+            map.set(String(key).toLowerCase(), String(val));
+          });
+        } else if (typeof rawHeaders === "object") {
+          for (const [key, val] of Object.entries(rawHeaders)) {
+            if (val !== undefined && val !== null) {
+              map.set(String(key).toLowerCase(), String(val));
+            }
+          }
+        }
+        return map;
+      }
+
+      function unwrapProxyPayload(rawText) {
+        const trimmed = String(rawText || "").trim();
+        if (!trimmed) return "";
+        if (trimmed.startsWith("{")) {
+          try {
+            const parsed = JSON.parse(trimmed);
+            if (parsed && typeof parsed === "object") {
+              if (typeof parsed.contents === "string") return parsed.contents;
+              if (typeof parsed.body === "string") return parsed.body;
+            }
+          } catch (_) {
+            // Treat as raw HTML/text when not valid wrapper JSON
+          }
+        }
+        return rawText;
+      }
+
+      async function fetchWithTimeout(url, options = {}, timeoutMs = 11000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          return await fetch(url, { ...options, signal: controller.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function fetchTargetResource(targetUrl) {
+        // 1. Try Netlify Function endpoint first (works when deployed with fetch-target function)
+        try {
+          const fnRes = await fetchWithTimeout(
+            `/.netlify/functions/fetch-target?url=${encodeURIComponent(targetUrl)}`,
+            {},
+            11000
+          );
+          if (fnRes && fnRes.ok) {
+            const ct = (fnRes.headers.get("content-type") || "").toLowerCase();
+            if (ct.includes("application/json")) {
+              const data = await fnRes.json();
+              if (data && typeof data.body === "string" && data.body.length > 0) {
+                return { ok: true, text: data.body, headers: headersToMap(data.headers) };
+              }
+            } else {
+              const txt = await fnRes.text();
+              if (txt && txt.length > 0) {
+                return { ok: true, text: txt, headers: headersToMap(fnRes.headers) };
+              }
+            }
+          }
+        } catch (_) {
+          // Gracefully ignore 404/network errors outside Netlify or when function is absent
+        }
+
+        // 2. Fallback through multiple CORS proxies and direct fetch
+        const proxyEndpoints = [
+          `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
           `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+          `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`,
           targetUrl,
         ];
 
-        for (const url of candidates) {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), timeoutMs);
+        for (const endpoint of proxyEndpoints) {
           try {
-            const res = await fetch(url, { signal: controller.signal });
-            clearTimeout(timer);
-            if (!res.ok) continue;
-            const text = await res.text();
-            if (text && text.length > 0) {
-              return { ok: true, text, headers: res.headers };
+            const res = await fetchWithTimeout(endpoint, {}, 11000);
+            if (!res || !res.ok) continue;
+            const raw = await res.text();
+            const unwrapped = unwrapProxyPayload(raw);
+            if (unwrapped && unwrapped.trim().length > 0) {
+              return { ok: true, text: unwrapped, headers: headersToMap(res.headers) };
             }
           } catch (_) {
-            clearTimeout(timer);
+            // Try next proxy candidate
           }
         }
-        return { ok: false, text: "", headers: null };
+
+        return { ok: false, text: "", headers: new Map() };
       }
 
-      async function fetchWpVulnApi(endpointUrl, timeoutMs = 12000) {
+      async function fetchWpVulnApi(endpointUrl, timeoutMs = 11000) {
         const candidates = [
           endpointUrl,
-          `https://api.allorigins.win/raw?url=${encodeURIComponent(endpointUrl)}`,
+          `https://corsproxy.io/?url=${encodeURIComponent(endpointUrl)}`,
           `https://corsproxy.io/?${encodeURIComponent(endpointUrl)}`,
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(endpointUrl)}`,
+          `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(endpointUrl)}`,
         ];
 
         for (const url of candidates) {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), timeoutMs);
           try {
-            const res = await fetch(url, { signal: controller.signal });
-            clearTimeout(timer);
+            const res = await fetchWithTimeout(url, {}, timeoutMs);
+            if (!res) continue;
             if (res.status === 404) return null;
             if (!res.ok) continue;
-            return await res.json();
+            const raw = await res.text();
+            const unwrapped = unwrapProxyPayload(raw);
+            if (!unwrapped) continue;
+            return JSON.parse(unwrapped);
           } catch (_) {
-            clearTimeout(timer);
+            // Try next candidate
           }
         }
         return null;
@@ -694,10 +1060,10 @@
         return true;
       }
 
-      function extractPhpVersion(headers, html) {
-        if (headers) {
-          for (const hName of ["X-Powered-By", "Server"]) {
-            const val = headers.get(hName) || "";
+      function extractPhpVersion(headersMap, html) {
+        if (headersMap && typeof headersMap.get === "function") {
+          for (const hName of ["x-powered-by", "server"]) {
+            const val = headersMap.get(hName) || "";
             const m = val.match(/PHP\/([0-9]+\.[0-9]+(?:\.[0-9]+)?)/i);
             if (m) return m[1];
           }
@@ -709,71 +1075,162 @@
         return null;
       }
 
-      async function discoverTarget(baseUrl) {
-        let wpVersion = null;
-        let phpVersion = null;
-        const found = new Map();
-
-        const record = (kind, slug, version) => {
-          const cleanSlug = String(slug || "").replace(/^\/+|\/+$/g, "").toLowerCase();
-          if (!cleanSlug) return;
-          const key = `${kind}:${cleanSlug}`;
-          const existing = found.get(key);
-          if (!existing) {
-            found.set(key, { kind, slug: cleanSlug, version: version || null });
-          } else if (!existing.version && version) {
-            existing.version = version;
-          }
-        };
-
-        setStatus(`Fetching ${baseUrl} ...`);
-        const homeRes = await fetchWithCorsFallback(baseUrl);
-        if (homeRes.ok) {
-          phpVersion = extractPhpVersion(homeRes.headers, homeRes.text);
-          const html = homeRes.text;
-
-          const genMatch = html.match(
-            /<meta[^>]+name=["']generator["'][^>]+content=["']WordPress\s+([0-9.]+)["']/i
-          );
-          if (genMatch) wpVersion = genMatch[1];
-
-          for (const m of html.matchAll(/\/wp-content\/plugins\/([a-zA-Z0-9._-]+)\//g)) {
-            record("plugin", m[1], null);
-          }
-          for (const m of html.matchAll(/\/wp-content\/themes\/([a-zA-Z0-9._-]+)\//g)) {
-            record("theme", m[1], null);
-          }
-          for (const m of html.matchAll(
-            /\/wp-content\/(plugins|themes)\/([a-zA-Z0-9._-]+)\/[^"'?\s>]+(?:\?[^"'\s>]*\bver=([0-9.]+))?/g
-          )) {
-            const kind = m[1] === "plugins" ? "plugin" : "theme";
-            record(kind, m[2], m[3] || null);
-          }
-
-          if (!wpVersion) {
-            const coreMatch = html.match(
-              /\/wp-includes\/(?:css|js)\/[^"'?\s>]+\?[^"'\s>]*\bver=([0-9]+\.[0-9]+(?:\.[0-9]+)?)/
-            );
-            if (coreMatch) wpVersion = coreMatch[1];
-          }
+      function parseHtmlIntoDiscovery(html, headersMap, state) {
+        if (!html) return;
+        if (!state.phpVersion) {
+          state.phpVersion = extractPhpVersion(headersMap, html);
         }
 
-        if (!wpVersion) {
+        const genMatch = html.match(
+          /<meta[^>]+name=["']generator["'][^>]+content=["']WordPress\s+([0-9.]+)["']/i
+        );
+        if (genMatch && !state.wpVersion) {
+          state.wpVersion = genMatch[1];
+        }
+
+        const feedGen = html.match(
+          /<generator>https?:\/\/wordpress\.org\/\?v=([0-9.]+)<\/generator>/i
+        );
+        if (feedGen && !state.wpVersion) {
+          state.wpVersion = feedGen[1];
+        }
+
+        for (const m of html.matchAll(/\/wp-content\/plugins\/([a-zA-Z0-9._-]+)\//g)) {
+          state.record("plugin", m[1], null);
+        }
+        for (const m of html.matchAll(/\/wp-content\/themes\/([a-zA-Z0-9._-]+)\//g)) {
+          state.record("theme", m[1], null);
+        }
+        for (const m of html.matchAll(
+          /\/wp-content\/(plugins|themes)\/([a-zA-Z0-9._-]+)\/[^"'?\s>]+(?:\?[^"'\s>]*\bver=([0-9.]+))?/g
+        )) {
+          const kind = m[1] === "plugins" ? "plugin" : "theme";
+          state.record(kind, m[2], m[3] || null);
+        }
+
+        if (!state.wpVersion) {
+          const coreMatch = html.match(
+            /\/wp-includes\/(?:css|js)\/[^"'?\s>]+\?[^"'\s>]*\bver=([0-9]+\.[0-9]+(?:\.[0-9]+)?)/
+          );
+          if (coreMatch) state.wpVersion = coreMatch[1];
+        }
+      }
+
+      function parseWpCliJsonIntoDiscovery(jsonText, state) {
+        const trimmed = String(jsonText || "").trim();
+        if (!trimmed) return false;
+        let parsed;
+        try {
+          parsed = JSON.parse(trimmed);
+        } catch (_) {
+          return false;
+        }
+
+        const ingestEntry = (entry, fallbackKind = "plugin") => {
+          if (!entry || typeof entry !== "object") return;
+          const slug = entry.name || entry.slug || entry.plugin || entry.theme;
+          if (!slug) return;
+          let kind = fallbackKind;
+          if (typeof entry.type === "string" && entry.type.toLowerCase().includes("theme")) {
+            kind = "theme";
+          } else if (typeof entry.type === "string" && entry.type.toLowerCase().includes("plugin")) {
+            kind = "plugin";
+          }
+          const ver = entry.version || entry.update_version || null;
+          state.record(kind, String(slug), ver ? String(ver) : null);
+        };
+
+        if (Array.isArray(parsed)) {
+          for (const item of parsed) ingestEntry(item, "plugin");
+          return true;
+        }
+
+        if (parsed && typeof parsed === "object") {
+          if (parsed.wordpress_version || parsed.wp_version) {
+            state.wpVersion = String(parsed.wordpress_version || parsed.wp_version);
+          }
+          if (parsed.php_version) {
+            state.phpVersion = String(parsed.php_version);
+          }
+          if (Array.isArray(parsed.plugins)) {
+            for (const p of parsed.plugins) ingestEntry(p, "plugin");
+          }
+          if (Array.isArray(parsed.themes)) {
+            for (const t of parsed.themes) ingestEntry(t, "theme");
+          }
+          return true;
+        }
+
+        return false;
+      }
+
+      function finalizeDiscoveryState(state) {
+        const components = [];
+        if (state.wpVersion) {
+          components.push({ kind: "core", slug: "wordpress", version: state.wpVersion });
+        }
+        if (state.phpVersion) {
+          components.push({ kind: "php", slug: "php", version: state.phpVersion });
+        }
+
+        const sortedExtras = Array.from(state.found.values()).sort((a, b) =>
+          `${a.kind}:${a.slug}`.localeCompare(`${b.kind}:${b.slug}`)
+        );
+        components.push(...sortedExtras);
+
+        return {
+          wpVersion: state.wpVersion,
+          phpVersion: state.phpVersion,
+          components,
+        };
+      }
+
+      function createDiscoveryState(initialWp = null, initialPhp = null) {
+        const found = new Map();
+        return {
+          wpVersion: initialWp || null,
+          phpVersion: initialPhp || null,
+          found,
+          record(kind, slug, version) {
+            const cleanSlug = String(slug || "").replace(/^\/+|\/+$/g, "").toLowerCase();
+            if (!cleanSlug) return;
+            const key = `${kind}:${cleanSlug}`;
+            const existing = found.get(key);
+            if (!existing) {
+              found.set(key, { kind, slug: cleanSlug, version: version || null });
+            } else if (!existing.version && version) {
+              existing.version = version;
+            }
+          },
+        };
+      }
+
+      async function discoverTarget(baseUrl) {
+        const state = createDiscoveryState();
+        let anyFetchSucceeded = false;
+
+        setStatus(`Fetching ${baseUrl} ...`);
+        const homeRes = await fetchTargetResource(baseUrl);
+        if (homeRes.ok) {
+          anyFetchSucceeded = true;
+          parseHtmlIntoDiscovery(homeRes.text, homeRes.headers, state);
+        }
+
+        if (!state.wpVersion) {
           setStatus(`Checking ${baseUrl}/feed/ ...`);
-          const feedRes = await fetchWithCorsFallback(`${baseUrl}/feed/`);
+          const feedRes = await fetchTargetResource(`${baseUrl}/feed/`);
           if (feedRes.ok) {
-            const feedGen = feedRes.text.match(
-              /<generator>https?:\/\/wordpress\.org\/\?v=([0-9.]+)<\/generator>/i
-            );
-            if (feedGen) wpVersion = feedGen[1];
+            anyFetchSucceeded = true;
+            parseHtmlIntoDiscovery(feedRes.text, feedRes.headers, state);
           }
         }
 
         setStatus(`Inspecting ${baseUrl}/wp-json/ ...`);
-        const apiRes = await fetchWithCorsFallback(`${baseUrl}/wp-json/`);
+        const apiRes = await fetchTargetResource(`${baseUrl}/wp-json/`);
         if (apiRes.ok) {
-          if (!phpVersion) {
-            phpVersion = extractPhpVersion(apiRes.headers, "");
+          anyFetchSucceeded = true;
+          if (!state.phpVersion) {
+            state.phpVersion = extractPhpVersion(apiRes.headers, "");
           }
           try {
             const wpJson = JSON.parse(apiRes.text);
@@ -783,30 +1240,18 @@
                 if (typeof ns === "string" && ns.includes("/")) {
                   const prefix = ns.split("/")[0];
                   if (!coreNs.has(prefix)) {
-                    record("plugin", prefix, null);
+                    state.record("plugin", prefix, null);
                   }
                 }
               }
             }
           } catch (_) {
-            // Ignore non-JSON /wp-json/ response
+            // Non-JSON /wp-json/ body
           }
         }
 
-        const components = [];
-        if (wpVersion) {
-          components.push({ kind: "core", slug: "wordpress", version: wpVersion });
-        }
-        if (phpVersion) {
-          components.push({ kind: "php", slug: "php", version: phpVersion });
-        }
-
-        const sortedExtras = Array.from(found.values()).sort((a, b) =>
-          `${a.kind}:${a.slug}`.localeCompare(`${b.kind}:${b.slug}`)
-        );
-        components.push(...sortedExtras);
-
-        return { wpVersion, phpVersion, components };
+        const finalized = finalizeDiscoveryState(state);
+        return { ...finalized, anyFetchSucceeded };
       }
 
       function scoreToSeverity(scoreVal) {
@@ -1338,7 +1783,6 @@
           .join("");
       }
 
-      // Raw API Data toggle
       vulnList.addEventListener("click", (e) => {
         const btn = e.target.closest(".session-toggle");
         if (!btn) return;
@@ -1348,7 +1792,6 @@
         btn.textContent = isOpen ? "Hide Raw Data" : "Raw API Data";
       });
 
-      // Tab switching
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -1397,6 +1840,35 @@
         URL.revokeObjectURL(url);
       });
 
+      async function evaluateDiscoveryAndRender(targetLabel, discovery, statusPrefix = "") {
+        const allFindings = [];
+        for (let i = 0; i < discovery.components.length; i++) {
+          const comp = discovery.components[i];
+          setStatus(
+            `${statusPrefix}Querying WPVulnerability API (${i + 1}/${discovery.components.length}): ${comp.kind}/${comp.slug} ...`
+          );
+          const matches = await queryComponentVulns(comp);
+          allFindings.push(...matches);
+        }
+
+        const rankedFindings = rankFindings(allFindings);
+        const plugins = discovery.components.filter((c) => c.kind === "plugin");
+        const themes = discovery.components.filter((c) => c.kind === "theme");
+
+        const report = {
+          targetUrl: targetLabel,
+          scannedAtUtc: new Date().toISOString().replace("T", " ").replace(/\.\d+Z$/, " UTC"),
+          wordpressVersion: discovery.wpVersion || "Unknown",
+          phpVersion: discovery.phpVersion || "Unknown",
+          plugins,
+          themes,
+          findings: rankedFindings,
+        };
+
+        renderReport(report);
+        return { componentCount: discovery.components.length, issueCount: rankedFindings.length };
+      }
+
       auditForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         let baseUrl;
@@ -1410,34 +1882,67 @@
         runAuditBtn.disabled = true;
         try {
           const discovery = await discoverTarget(baseUrl);
-          const allFindings = [];
-
-          for (let i = 0; i < discovery.components.length; i++) {
-            const comp = discovery.components[i];
-            setStatus(`Querying WPVulnerability API (${i + 1}/${discovery.components.length}): ${comp.kind}/${comp.slug} ...`);
-            const matches = await queryComponentVulns(comp);
-            allFindings.push(...matches);
+          if (!discovery.anyFetchSucceeded && discovery.components.length === 0) {
+            manualFallbackPanel.classList.add("open");
+            toggleManualBtn.setAttribute("aria-expanded", "true");
+            setStatus(
+              `Cross-origin fetch blocked or rate-limited for ${baseUrl}. Use the Manual HTML / WP-CLI JSON Fallback below to supply site data.`,
+              true
+            );
+            return;
           }
 
-          const rankedFindings = rankFindings(allFindings);
-          const plugins = discovery.components.filter((c) => c.kind === "plugin");
-          const themes = discovery.components.filter((c) => c.kind === "theme");
-
-          const report = {
-            targetUrl: baseUrl,
-            scannedAtUtc: new Date().toISOString().replace("T", " ").replace(/\.\d+Z$/, " UTC"),
-            wordpressVersion: discovery.wpVersion || "Unknown",
-            phpVersion: discovery.phpVersion || "Unknown",
-            plugins,
-            themes,
-            findings: rankedFindings,
-          };
-
-          renderReport(report);
-          setStatus(`Completed scan of ${baseUrl}: ${discovery.components.length} component(s) checked, ${rankedFindings.length} issue(s) matched.`);
+          const summary = await evaluateDiscoveryAndRender(baseUrl, discovery);
+          setStatus(
+            `Completed scan of ${baseUrl}: ${summary.componentCount} component(s) checked, ${summary.issueCount} issue(s) matched.`
+          );
         } catch (err) {
           setStatus(`Audit failed: ${err.message || "Unexpected error"}`, true);
         } finally {
+          runAuditBtn.disabled = false;
+        }
+      });
+
+      runManualAuditBtn.addEventListener("click", async () => {
+        let targetLabel = "https://manual-audit.local";
+        const rawUrl = targetUrlInput.value.trim();
+        if (rawUrl) {
+          try {
+            targetLabel = normalizeUrl(rawUrl);
+          } catch (_) {
+            targetLabel = rawUrl;
+          }
+        }
+
+        const wpVer = manualWpInput.value.trim() || null;
+        const phpVer = manualPhpInput.value.trim() || null;
+        const payloadText = manualPayloadTextarea.value.trim();
+
+        const state = createDiscoveryState(wpVer, phpVer);
+        if (payloadText) {
+          const parsedAsJson = parseWpCliJsonIntoDiscovery(payloadText, state);
+          if (!parsedAsJson) {
+            parseHtmlIntoDiscovery(payloadText, new Map(), state);
+          }
+        }
+
+        const finalized = finalizeDiscoveryState(state);
+        if (!finalized.components.length) {
+          setStatus("Provide a WordPress version, PHP version, HTML snippet, or WP-CLI JSON to run manual analysis.", true);
+          return;
+        }
+
+        runManualAuditBtn.disabled = true;
+        runAuditBtn.disabled = true;
+        try {
+          const summary = await evaluateDiscoveryAndRender(targetLabel, finalized, "[Manual] ");
+          setStatus(
+            `Completed manual audit for ${targetLabel}: ${summary.componentCount} component(s) checked, ${summary.issueCount} issue(s) matched.`
+          );
+        } catch (err) {
+          setStatus(`Manual audit failed: ${err.message || "Unexpected error"}`, true);
+        } finally {
+          runManualAuditBtn.disabled = false;
           runAuditBtn.disabled = false;
         }
       });
