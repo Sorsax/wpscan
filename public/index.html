@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordPress Security &amp; Vulnerability Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple: #7B3CEC;
+      --dark: #0B1019;
+      --bg: #FAFBFC;
+      --card-bg: #FFFFFF;
+      --border: #D1D5DB;
+      --text-primary: #1F2937;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --success: #10B981;
+      --success-bg: #D1FAE5;
+      --hover: #F3F4F6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.5; min-height: 100vh; }
+
+    .header { background: var(--card-bg); border-bottom: 1px solid var(--border); }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .header-title { font-weight: 800; font-size: 1.05rem; color: var(--text-primary); letter-spacing: -0.01em; }
+    .footer { text-align: center; padding: 2rem 1.5rem; color: var(--text-muted); font-size: 0.8125rem; display: flex; justify-content: center; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .footer a { color: var(--text-muted); text-decoration: underline; font-weight: 400; }
+    .footer a:hover { color: var(--text-secondary); }
+    .footer-link-btn { background: none; border: none; padding: 0; color: var(--text-muted); text-decoration: underline; font-weight: 400; font-size: 0.8125rem; font-family: 'Inter', sans-serif; cursor: pointer; }
+    .footer-link-btn:hover { color: var(--text-secondary); }
+
+    .legal-backdrop { position: fixed; inset: 0; background: rgba(11, 16, 25, 0.5); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 1000; }
+    .legal-backdrop.open { display: flex; }
+    .legal-modal { width: 100%; max-width: 680px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+    .legal-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--border); background: var(--card-bg); }
+    .legal-title { font-weight: 800; font-size: 1.05rem; color: var(--dark); }
+    .legal-close-btn { width: 1.75rem; height: 1.75rem; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid transparent; border-radius: 6px; color: var(--text-secondary); font-size: 1.15rem; line-height: 1; font-family: 'Inter', sans-serif; cursor: pointer; }
+    .legal-close-btn:hover { background: var(--hover); color: var(--dark); border-color: var(--border); }
+    .legal-body { padding: 1.1rem 1.15rem 1.25rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.9rem; color: var(--text-primary); background: var(--card-bg); }
+    .legal-body h3 { font-size: 0.92rem; font-weight: 750; color: var(--dark); margin-top: 0.25rem; }
+    .legal-body p { color: var(--text-secondary); line-height: 1.55; }
+
+    .page { max-width: 1180px; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+    .hero { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.5rem; }
+    .hero-title { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.01em; color: var(--dark); }
+    .hero-sub { color: var(--text-secondary); font-size: 0.95rem; }
+
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.05rem; box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08); }
+    .card-title { font-weight: 750; font-size: 1rem; margin: 0 0 0.5rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .pill { display: inline-flex; align-items: center; gap: 0.3rem; background: rgba(123, 60, 236, 0.1); color: var(--text-primary); border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.8rem; font-weight: 650; border: 1px solid var(--border); }
+    .pill .label { color: var(--text-secondary); font-weight: 650; font-size: 0.78rem; }
+    .pill-muted { background: #F3F4F6; color: var(--text-secondary); border-color: #E5E7EB; font-weight: 500; }
+    .pill-muted .label { color: var(--text-muted); font-weight: 500; }
+
+    .scan-card { margin-top: 1rem; }
+    .scan-form { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+    .titles-search { flex: 1 1 260px; width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); font: inherit; background: #fff; outline: none; }
+    .titles-search:focus { border-color: var(--purple); }
+    .select-ui { width: 100%; padding: 0.65rem 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9rem; font-family: 'Inter', sans-serif; background: #ffffff; color: #111827; outline: none; }
+    .select-ui:focus { border-color: var(--purple); }
+
+    .session-btn {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #374151;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.6rem 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+    .session-btn:hover:not(:disabled) { background: #F3F4F6; }
+    .session-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .session-btn.primary {
+      background: #7B3CEC;
+      border-color: #7B3CEC;
+      color: #fff;
+    }
+    .session-btn.primary:hover:not(:disabled) { background: #6d30db; }
+
+    .scan-status { margin-top: 0.65rem; font-size: 0.84rem; color: var(--text-secondary); font-weight: 500; }
+    .scan-status:empty { display: none; }
+    .scan-status.error { color: #b91c1c; font-weight: 600; }
+
+    /* Profile Card pattern for Audit Summary */
+    .profile-card { margin-top: 1rem; padding: 0; overflow: hidden; }
+    .profile-header { display: flex; gap: 0.85rem; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 0.95rem 1.05rem; border-bottom: 1px solid #e5e7eb; }
+    .profile-info { flex: 1; min-width: 200px; }
+    .profile-name { font-weight: 750; font-size: 1.1rem; color: var(--text-primary); line-height: 1.25; word-break: break-all; }
+    .profile-sub { color: var(--text-secondary); font-size: 0.82rem; margin-top: 0.2rem; }
+    .profile-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .profile-main { display: flex; gap: 2rem; padding: 1.15rem 1.05rem; border-bottom: 1px solid #e5e7eb; align-items: flex-start; flex-wrap: wrap; }
+    .profile-key-stat { display: flex; flex-direction: column; gap: 0.2rem; }
+    .profile-key-stat-label { font-size: 0.7rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .profile-key-stat-value { font-size: 1.75rem; font-weight: 800; line-height: 1.1; color: #7B3CEC; }
+    .profile-key-stat-value.dark { color: var(--dark); }
+    .profile-key-stat-value.success { color: #059669; }
+    .profile-secondary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.85rem; padding: 0.95rem 1.05rem; background: #fafbfc; }
+    .profile-metric { display: flex; flex-direction: column; gap: 0.15rem; }
+    .profile-metric-label { font-size: 0.7rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+    .profile-metric-value { font-size: 0.95rem; font-weight: 750; color: var(--text-primary); }
+
+    /* Tabs Card pattern */
+    .tabs-card { margin-top: 1rem; }
+    .tab-bar {
+      display: flex;
+      gap: 1.25rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 2px solid #e5e7eb;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      white-space: nowrap;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      display: inline-block;
+      white-space: nowrap;
+      padding: 0.5rem 0.25rem;
+      border: none;
+      background: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: color 0.15s;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -6px;
+      font-family: 'Inter', sans-serif;
+    }
+    .tab-btn.active { color: #7B3CEC; border-bottom-color: #7B3CEC; }
+    .tab-btn:hover { color: var(--text-primary); }
+
+    @media (max-width: 420px) {
+      .tab-btn { font-size: 0.85rem; padding: 0.45rem 0.2rem; }
+      .tab-bar { gap: 0.5rem; }
+    }
+
+    /* Filter Toolbar */
+    .filter-bar { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.85rem; }
+    .filter-bar .select-ui { width: auto; min-width: 175px; }
+    .titles-count { color: var(--text-secondary); font-size: 0.82rem; font-weight: 600; margin-left: auto; }
+
+    /* Session Card pattern for Ranked Vulnerabilities */
+    .sessions-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .session-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card-bg);
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.05);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .session-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      position: relative;
+      flex-wrap: wrap;
+    }
+    .session-head::after,
+    .session-stats::after {
+      content: "";
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: 0;
+      height: 1px;
+      background: #e5e7eb;
+    }
+    .session-title { font-weight: 750; font-size: 1.02rem; color: var(--text-primary); line-height: 1.3; }
+    .session-sub { color: var(--text-secondary); font-size: 0.84rem; margin-top: 0.2rem; }
+    .session-meta { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+
+    .tag { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.22rem 0.5rem; border-radius: 4px; border: 1px solid #d1d5db; background: #ffffff; font-size: 0.76rem; color: #111827; font-weight: 650; }
+    .tag.strong { background: #7B3CEC; color: #ffffff; border-color: #7B3CEC; }
+    .tag.sev-critical { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .tag.sev-high { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+    .tag.sev-moderate { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .tag.sev-low { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .tag.sev-unknown { background: #f3f4f6; color: #374151; border-color: #d1d5db; }
+    .tag.fix-yes { background: var(--success-bg); color: #065f46; border-color: #6ee7b7; }
+    .tag.fix-no { background: #f3f4f6; color: #4b5563; border-color: #d1d5db; }
+
+    .session-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      padding: 0.9rem 1rem;
+      background: transparent;
+      position: relative;
+    }
+    .session-stat { display: flex; flex-direction: column; gap: 0.2rem; }
+    .session-stat-text { font-size: 0.88rem; color: var(--text-primary); line-height: 1.45; }
+    .session-stat-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--text-secondary); word-break: break-all; }
+
+    .session-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      padding: 0.7rem 1rem;
+    }
+    .session-actions-left { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .session-actions-right { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+    .ref-link { color: var(--purple); font-size: 0.82rem; font-weight: 650; text-decoration: underline; }
+    .ref-link:hover { color: #5b21b6; }
+
+    .session-toggle {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #374151;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+    .session-toggle:hover { background: var(--hover); }
+
+    .session-details {
+      display: none;
+      padding: 0.85rem 1rem 1rem;
+      background: #fafbfc;
+      position: relative;
+    }
+    .session-details::before {
+      content: "";
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      top: 0;
+      height: 1px;
+      background: #e5e7eb;
+    }
+    .session-details.active { display: block; }
+    .raw-pre {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--text-primary);
+      overflow-x: auto;
+      max-height: 320px;
+      line-height: 1.45;
+    }
+
+    /* Utilitarian Inventory Table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; }
+    .data-table th {
+      background: #f3f4f6;
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table td { padding: 0.65rem 0.85rem; border-bottom: 1px solid #e5e7eb; color: var(--text-primary); }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    /* Markdown Report Block */
+    .markdown-pre {
+      width: 100%;
+      min-height: 360px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fafbfc;
+      color: var(--text-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .empty-msg { padding: 1.5rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem; border: 1px dashed var(--border); border-radius: 10px; background: #fafbfc; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-title">WordPress Security &amp; Vulnerability Audit</div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <h1 class="hero-title">WordPress Vulnerability Audit</h1>
+      <p class="hero-sub">Enter a WordPress site URL to inspect exposed core, PHP, plugin, and theme versions against live CVSS advisories.</p>
+    </section>
+
+    <section class="card scan-card">
+      <form id="auditForm" class="scan-form">
+        <input
+          type="text"
+          id="targetUrlInput"
+          class="titles-search"
+          placeholder="https://example.com"
+          aria-label="Target WordPress URL"
+          required
+        />
+        <button type="submit" id="runAuditBtn" class="session-btn primary">Run Audit</button>
+      </form>
+      <div id="scanStatus" class="scan-status" role="status" aria-live="polite"></div>
+    </section>
+
+    <div id="resultsRegion" style="display:none;">
+      <!-- Summary Profile Card -->
+      <section class="card profile-card">
+        <div class="profile-header">
+          <div class="profile-info">
+            <div class="profile-name" id="summaryDomain">example.com</div>
+            <div class="profile-sub" id="summaryTimestamp">Scanned at --</div>
+          </div>
+          <div class="profile-actions">
+            <button type="button" id="copyMdBtn" class="session-btn">Copy Markdown</button>
+            <button type="button" id="downloadMdBtn" class="session-btn primary">Download .md</button>
+          </div>
+        </div>
+
+        <div class="profile-main">
+          <div class="profile-key-stat">
+            <span class="profile-key-stat-label">Total Issues</span>
+            <span class="profile-key-stat-value" id="statTotalIssues">0</span>
+          </div>
+          <div class="profile-key-stat">
+            <span class="profile-key-stat-label">Fixable Issues</span>
+            <span class="profile-key-stat-value success" id="statFixableIssues">0</span>
+          </div>
+          <div class="profile-key-stat">
+            <span class="profile-key-stat-label">WordPress Core</span>
+            <span class="profile-key-stat-value dark" id="statWpVersion">Unknown</span>
+          </div>
+          <div class="profile-key-stat">
+            <span class="profile-key-stat-label">PHP Runtime</span>
+            <span class="profile-key-stat-value dark" id="statPhpVersion">Unknown</span>
+          </div>
+        </div>
+
+        <div class="profile-secondary">
+          <div class="profile-metric">
+            <span class="profile-metric-label">Critical</span>
+            <span class="profile-metric-value" id="sevCriticalCount">0</span>
+          </div>
+          <div class="profile-metric">
+            <span class="profile-metric-label">High</span>
+            <span class="profile-metric-value" id="sevHighCount">0</span>
+          </div>
+          <div class="profile-metric">
+            <span class="profile-metric-label">Moderate</span>
+            <span class="profile-metric-value" id="sevModerateCount">0</span>
+          </div>
+          <div class="profile-metric">
+            <span class="profile-metric-label">Low</span>
+            <span class="profile-metric-value" id="sevLowCount">0</span>
+          </div>
+          <div class="profile-metric">
+            <span class="profile-metric-label">Unknown</span>
+            <span class="profile-metric-value" id="sevUnknownCount">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabbed Details Card -->
+      <section class="card tabs-card">
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="vulnerabilities" role="tab">
+            Vulnerabilities (<span id="tabVulnCount">0</span>)
+          </button>
+          <button type="button" class="tab-btn" data-tab="inventory" role="tab">
+            Plugins &amp; Themes Inventory (<span id="tabInvCount">0</span>)
+          </button>
+          <button type="button" class="tab-btn" data-tab="markdown" role="tab">
+            Markdown Report
+          </button>
+        </div>
+
+        <!-- Tab 1: Vulnerabilities -->
+        <div id="panelVulnerabilities" class="tab-panel">
+          <div class="filter-bar">
+            <input
+              type="text"
+              id="vulnSearchInput"
+              class="titles-search"
+              placeholder="Filter by component, CVE, CWE, or keyword..."
+              aria-label="Filter vulnerabilities"
+            />
+            <select id="severityFilterSelect" class="select-ui" aria-label="Filter by severity">
+              <option value="all">All Severities</option>
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="moderate">Moderate</option>
+              <option value="low">Low</option>
+              <option value="unknown">Unknown</option>
+              <option value="fixable">Fixable Only</option>
+            </select>
+            <span class="titles-count" id="filteredCountLabel">0 issues shown</span>
+          </div>
+          <div id="vulnList" class="sessions-list"></div>
+        </div>
+
+        <!-- Tab 2: Plugins & Themes Inventory -->
+        <div id="panelInventory" class="tab-panel" style="display:none;">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Slug</th>
+                  <th>Detected Version</th>
+                  <th>Vulnerability Count</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Markdown Report -->
+        <div id="panelMarkdown" class="tab-panel" style="display:none;">
+          <pre id="markdownReportOutput" class="markdown-pre"></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a href="https://sorsax.dev" target="_blank" rel="noopener noreferrer">Sorsax</a>
+    <span>&copy; 2026</span>
+    <span>&middot;</span>
+    <button type="button" id="openPrivacyBtn" class="footer-link-btn">Privacy Policy</button>
+    <span>&middot;</span>
+    <button type="button" id="openTermsBtn" class="footer-link-btn">Terms of Service</button>
+  </footer>
+
+  <div id="legalBackdrop" class="legal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="card legal-modal">
+      <div class="legal-head">
+        <div id="legalModalTitle" class="legal-title">Privacy Policy</div>
+        <button type="button" id="closeLegalTopBtn" class="legal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="legalModalBody" class="legal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const API_BASE = "https://api.wpvulnerability.com";
+      const SEVERITY_RANK = {
+        critical: 0,
+        high: 1,
+        moderate: 2,
+        medium: 2,
+        low: 3,
+        none: 4,
+        unknown: 5,
+      };
+
+      let currentReport = null;
+
+      const auditForm = document.getElementById("auditForm");
+      const targetUrlInput = document.getElementById("targetUrlInput");
+      const runAuditBtn = document.getElementById("runAuditBtn");
+      const scanStatus = document.getElementById("scanStatus");
+      const resultsRegion = document.getElementById("resultsRegion");
+
+      const summaryDomain = document.getElementById("summaryDomain");
+      const summaryTimestamp = document.getElementById("summaryTimestamp");
+      const statTotalIssues = document.getElementById("statTotalIssues");
+      const statFixableIssues = document.getElementById("statFixableIssues");
+      const statWpVersion = document.getElementById("statWpVersion");
+      const statPhpVersion = document.getElementById("statPhpVersion");
+
+      const sevCriticalCount = document.getElementById("sevCriticalCount");
+      const sevHighCount = document.getElementById("sevHighCount");
+      const sevModerateCount = document.getElementById("sevModerateCount");
+      const sevLowCount = document.getElementById("sevLowCount");
+      const sevUnknownCount = document.getElementById("sevUnknownCount");
+
+      const legalBackdrop = document.getElementById("legalBackdrop");
+      const legalModalTitle = document.getElementById("legalModalTitle");
+      const legalModalBody = document.getElementById("legalModalBody");
+      const openPrivacyBtn = document.getElementById("openPrivacyBtn");
+      const openTermsBtn = document.getElementById("openTermsBtn");
+      const closeLegalTopBtn = document.getElementById("closeLegalTopBtn");
+
+      const LEGAL_DOCS = {
+        privacy: {
+          title: "Privacy Policy",
+          html: `
+            <h3>No Data Collection</h3>
+            <p>No data is collected, logged, transmitted to an application backend, or stored in analytics systems by this website. There is no server-side database or tracking telemetry operated by this tool.</p>
+            <h3>Client-Side Execution</h3>
+            <p>All URL parsing, version detection, CVSS ranking, and Markdown report generation execute locally inside your browser. When you initiate a scan, your browser makes direct network requests to the target site you enter, the public WPVulnerability API (https://api.wpvulnerability.com), and any CORS proxy endpoint you choose to use to retrieve cross-origin responses.</p>
+            <h3>Third-Party Endpoints</h3>
+            <p>Requests sent to external hosts or CORS proxies are governed by those respective third parties' own privacy practices. Avoid scanning sensitive or internal URLs through third-party proxies if you do not want those intermediaries to handle the request.</p>
+          `,
+        },
+        terms: {
+          title: "Terms of Service",
+          html: `
+            <h3>No Data Collection &amp; Local Operation</h3>
+            <p>This application operates entirely client-side without collecting or retaining user data, target URLs, or scan results.</p>
+            <h3>Authorized Use Only</h3>
+            <p>You agree to use this audit tool solely on websites and systems that you own or have explicit authorization to inspect. You are solely responsible for complying with applicable laws, network policies, and terms of any target host or third-party service.</p>
+            <h3>No Warranty &amp; Non-Affiliation</h3>
+            <p>Vulnerability findings, CVSS scores, version ranges, and remediation notes are provided "as is" for informational purposes without warranty of completeness or accuracy. This project is not affiliated with, endorsed by, or sponsored by WordPress, Automattic, or WPVulnerability.</p>
+          `,
+        },
+      };
+
+      function openLegalModal(docKey) {
+        const doc = LEGAL_DOCS[docKey];
+        if (!doc) return;
+        legalModalTitle.textContent = doc.title;
+        legalModalBody.innerHTML = doc.html;
+        legalBackdrop.classList.add("open");
+      }
+
+      function closeLegalModal() {
+        legalBackdrop.classList.remove("open");
+      }
+
+      openPrivacyBtn.addEventListener("click", () => openLegalModal("privacy"));
+      openTermsBtn.addEventListener("click", () => openLegalModal("terms"));
+      closeLegalTopBtn.addEventListener("click", closeLegalModal);
+      legalBackdrop.addEventListener("click", (e) => {
+        if (e.target === legalBackdrop) closeLegalModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && legalBackdrop.classList.contains("open")) {
+          closeLegalModal();
+        }
+      });
+
+      const tabVulnCount = document.getElementById("tabVulnCount");
+      const tabInvCount = document.getElementById("tabInvCount");
+
+      const panelVulnerabilities = document.getElementById("panelVulnerabilities");
+      const panelInventory = document.getElementById("panelInventory");
+      const panelMarkdown = document.getElementById("panelMarkdown");
+
+      const vulnSearchInput = document.getElementById("vulnSearchInput");
+      const severityFilterSelect = document.getElementById("severityFilterSelect");
+      const filteredCountLabel = document.getElementById("filteredCountLabel");
+      const vulnList = document.getElementById("vulnList");
+      const inventoryTableBody = document.getElementById("inventoryTableBody");
+      const markdownReportOutput = document.getElementById("markdownReportOutput");
+
+      function setStatus(message, isError = false) {
+        scanStatus.textContent = message;
+        scanStatus.classList.toggle("error", isError);
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function stripHtmlTags(html) {
+        if (!html) return "";
+        const doc = new DOMParser().parseFromString(String(html), "text/html");
+        return (doc.body.textContent || "").replace(/\s+/g, " ").trim();
+      }
+
+      function normalizeUrl(raw) {
+        let trimmed = raw.trim();
+        if (!trimmed) throw new Error("Please enter a valid target URL.");
+        if (!/^https?:\/\//i.test(trimmed)) {
+          trimmed = "https://" + trimmed;
+        }
+        const parsed = new URL(trimmed);
+        return `${parsed.protocol}//${parsed.host}`;
+      }
+
+      async function fetchWithCorsFallback(targetUrl, timeoutMs = 12000) {
+        const candidates = [
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+          `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+          targetUrl,
+        ];
+
+        for (const url of candidates) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeoutMs);
+          try {
+            const res = await fetch(url, { signal: controller.signal });
+            clearTimeout(timer);
+            if (!res.ok) continue;
+            const text = await res.text();
+            if (text && text.length > 0) {
+              return { ok: true, text, headers: res.headers };
+            }
+          } catch (_) {
+            clearTimeout(timer);
+          }
+        }
+        return { ok: false, text: "", headers: null };
+      }
+
+      async function fetchWpVulnApi(endpointUrl, timeoutMs = 12000) {
+        const candidates = [
+          endpointUrl,
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(endpointUrl)}`,
+          `https://corsproxy.io/?${encodeURIComponent(endpointUrl)}`,
+        ];
+
+        for (const url of candidates) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeoutMs);
+          try {
+            const res = await fetch(url, { signal: controller.signal });
+            clearTimeout(timer);
+            if (res.status === 404) return null;
+            if (!res.ok) continue;
+            return await res.json();
+          } catch (_) {
+            clearTimeout(timer);
+          }
+        }
+        return null;
+      }
+
+      function parseVersion(ver) {
+        if (!ver) return null;
+        const cleaned = String(ver).trim().replace(/[-+].*$/, "");
+        const parts = [];
+        for (const token of cleaned.split(".")) {
+          const match = token.match(/^\d+/);
+          if (!match) return null;
+          parts.push(parseInt(match[0], 10));
+        }
+        return parts.length ? parts : null;
+      }
+
+      function versionInRange(installed, minVer, minInc, maxVer, maxInc) {
+        const instT = parseVersion(installed);
+        if (!instT) return true;
+
+        const pad = (a, b) => {
+          const len = Math.max(a.length, b.length);
+          return [
+            [...a, ...Array(len - a.length).fill(0)],
+            [...b, ...Array(len - b.length).fill(0)],
+          ];
+        };
+
+        const cmp = (a, b) => {
+          for (let i = 0; i < a.length; i++) {
+            if (a[i] < b[i]) return -1;
+            if (a[i] > b[i]) return 1;
+          }
+          return 0;
+        };
+
+        if (minVer) {
+          const minT = parseVersion(minVer);
+          if (minT) {
+            const [iP, loP] = pad(instT, minT);
+            const c = cmp(iP, loP);
+            if ((minInc && c < 0) || (!minInc && c <= 0)) return false;
+          }
+        }
+
+        if (maxVer) {
+          const maxT = parseVersion(maxVer);
+          if (maxT) {
+            const [iP, hiP] = pad(instT, maxT);
+            const c = cmp(iP, hiP);
+            if ((maxInc && c > 0) || (!maxInc && c >= 0)) return false;
+          }
+        }
+
+        return true;
+      }
+
+      function extractPhpVersion(headers, html) {
+        if (headers) {
+          for (const hName of ["X-Powered-By", "Server"]) {
+            const val = headers.get(hName) || "";
+            const m = val.match(/PHP\/([0-9]+\.[0-9]+(?:\.[0-9]+)?)/i);
+            if (m) return m[1];
+          }
+        }
+        if (html) {
+          const hm = html.match(/PHP\/([0-9]+\.[0-9]+(?:\.[0-9]+)?)/i);
+          if (hm) return hm[1];
+        }
+        return null;
+      }
+
+      async function discoverTarget(baseUrl) {
+        let wpVersion = null;
+        let phpVersion = null;
+        const found = new Map();
+
+        const record = (kind, slug, version) => {
+          const cleanSlug = String(slug || "").replace(/^\/+|\/+$/g, "").toLowerCase();
+          if (!cleanSlug) return;
+          const key = `${kind}:${cleanSlug}`;
+          const existing = found.get(key);
+          if (!existing) {
+            found.set(key, { kind, slug: cleanSlug, version: version || null });
+          } else if (!existing.version && version) {
+            existing.version = version;
+          }
+        };
+
+        setStatus(`Fetching ${baseUrl} ...`);
+        const homeRes = await fetchWithCorsFallback(baseUrl);
+        if (homeRes.ok) {
+          phpVersion = extractPhpVersion(homeRes.headers, homeRes.text);
+          const html = homeRes.text;
+
+          const genMatch = html.match(
+            /<meta[^>]+name=["']generator["'][^>]+content=["']WordPress\s+([0-9.]+)["']/i
+          );
+          if (genMatch) wpVersion = genMatch[1];
+
+          for (const m of html.matchAll(/\/wp-content\/plugins\/([a-zA-Z0-9._-]+)\//g)) {
+            record("plugin", m[1], null);
+          }
+          for (const m of html.matchAll(/\/wp-content\/themes\/([a-zA-Z0-9._-]+)\//g)) {
+            record("theme", m[1], null);
+          }
+          for (const m of html.matchAll(
+            /\/wp-content\/(plugins|themes)\/([a-zA-Z0-9._-]+)\/[^"'?\s>]+(?:\?[^"'\s>]*\bver=([0-9.]+))?/g
+          )) {
+            const kind = m[1] === "plugins" ? "plugin" : "theme";
+            record(kind, m[2], m[3] || null);
+          }
+
+          if (!wpVersion) {
+            const coreMatch = html.match(
+              /\/wp-includes\/(?:css|js)\/[^"'?\s>]+\?[^"'\s>]*\bver=([0-9]+\.[0-9]+(?:\.[0-9]+)?)/
+            );
+            if (coreMatch) wpVersion = coreMatch[1];
+          }
+        }
+
+        if (!wpVersion) {
+          setStatus(`Checking ${baseUrl}/feed/ ...`);
+          const feedRes = await fetchWithCorsFallback(`${baseUrl}/feed/`);
+          if (feedRes.ok) {
+            const feedGen = feedRes.text.match(
+              /<generator>https?:\/\/wordpress\.org\/\?v=([0-9.]+)<\/generator>/i
+            );
+            if (feedGen) wpVersion = feedGen[1];
+          }
+        }
+
+        setStatus(`Inspecting ${baseUrl}/wp-json/ ...`);
+        const apiRes = await fetchWithCorsFallback(`${baseUrl}/wp-json/`);
+        if (apiRes.ok) {
+          if (!phpVersion) {
+            phpVersion = extractPhpVersion(apiRes.headers, "");
+          }
+          try {
+            const wpJson = JSON.parse(apiRes.text);
+            if (wpJson && Array.isArray(wpJson.namespaces)) {
+              const coreNs = new Set(["wp", "wp-site-health", "oembed", "wp-block-editor"]);
+              for (const ns of wpJson.namespaces) {
+                if (typeof ns === "string" && ns.includes("/")) {
+                  const prefix = ns.split("/")[0];
+                  if (!coreNs.has(prefix)) {
+                    record("plugin", prefix, null);
+                  }
+                }
+              }
+            }
+          } catch (_) {
+            // Ignore non-JSON /wp-json/ response
+          }
+        }
+
+        const components = [];
+        if (wpVersion) {
+          components.push({ kind: "core", slug: "wordpress", version: wpVersion });
+        }
+        if (phpVersion) {
+          components.push({ kind: "php", slug: "php", version: phpVersion });
+        }
+
+        const sortedExtras = Array.from(found.values()).sort((a, b) =>
+          `${a.kind}:${a.slug}`.localeCompare(`${b.kind}:${b.slug}`)
+        );
+        components.push(...sortedExtras);
+
+        return { wpVersion, phpVersion, components };
+      }
+
+      function scoreToSeverity(scoreVal) {
+        const score = parseFloat(scoreVal);
+        if (Number.isNaN(score)) return "unknown";
+        if (score >= 9.0) return "critical";
+        if (score >= 7.0) return "high";
+        if (score >= 4.0) return "moderate";
+        if (score > 0.0) return "low";
+        return "none";
+      }
+
+      function normalizeSeverity(rawSev, scoreVal) {
+        if (typeof rawSev === "string" && rawSev.trim()) {
+          const s = rawSev.trim().toLowerCase();
+          if (s === "medium") return "moderate";
+          if (Object.prototype.hasOwnProperty.call(SEVERITY_RANK, s)) return s;
+        }
+        return scoreToSeverity(scoreVal);
+      }
+
+      function extractImpactDetails(vuln) {
+        let severity = "unknown";
+        let cvssScore = null;
+        let cvssVector = null;
+        let cvssVersion = null;
+        const cwes = [];
+
+        const impact = vuln && typeof vuln.impact === "object" ? vuln.impact : null;
+        if (impact) {
+          for (const key of ["cvss4", "cvss3", "cvss"]) {
+            const block = impact[key];
+            if (block && typeof block === "object") {
+              const rawScore = block.score;
+              const parsedScore = parseFloat(rawScore);
+              if (!Number.isNaN(parsedScore)) {
+                cvssScore = parsedScore.toFixed(1);
+              }
+              if (block.vector) cvssVector = String(block.vector);
+              cvssVersion = key.toUpperCase();
+              severity = normalizeSeverity(block.severity, rawScore);
+              if (severity !== "unknown" || cvssScore !== null) break;
+            }
+          }
+
+          if (Array.isArray(impact.cwe)) {
+            for (const cweItem of impact.cwe) {
+              if (cweItem && typeof cweItem === "object") {
+                const label = [cweItem.cwe, cweItem.name].filter(Boolean).join(": ");
+                if (label) cwes.push(label);
+              }
+            }
+          }
+        }
+
+        if (severity === "unknown" && Array.isArray(vuln.source)) {
+          for (const src of vuln.source) {
+            if (src && typeof src === "object") {
+              const s = normalizeSeverity(src.severity, src.score);
+              if (s !== "unknown") {
+                severity = s;
+                if (src.score !== undefined && src.score !== null && !Number.isNaN(parseFloat(src.score))) {
+                  cvssScore = parseFloat(src.score).toFixed(1);
+                }
+                break;
+              }
+            }
+          }
+        }
+
+        return { severity, cvssScore, cvssVector, cvssVersion, cwes };
+      }
+
+      function extractDescriptionSourcesAndLinks(vuln, title) {
+        const descriptions = [];
+        const links = [];
+        const seenLinks = new Set();
+        const identifiers = [];
+        const seenIds = new Set();
+
+        const addLink = (candidate, label) => {
+          if (typeof candidate === "string") {
+            const url = candidate.trim();
+            if (/^https?:\/\//i.test(url) && !seenLinks.has(url)) {
+              seenLinks.add(url);
+              links.push({ url, label: label || "Advisory" });
+            }
+          }
+        };
+
+        for (const key of ["description", "summary"]) {
+          if (typeof vuln[key] === "string" && vuln[key].trim()) {
+            const clean = stripHtmlTags(vuln[key]);
+            if (clean && !descriptions.includes(clean)) descriptions.push(clean);
+          }
+        }
+
+        addLink(vuln.link, "WPVulnerability Advisory");
+
+        if (Array.isArray(vuln.source)) {
+          for (const src of vuln.source) {
+            if (!src || typeof src !== "object") continue;
+
+            const srcName = src.name ? String(src.name).trim() : "";
+            const srcId = src.id ? String(src.id).trim() : "";
+            const idBadge = srcId || srcName;
+            if (idBadge && !seenIds.has(idBadge)) {
+              seenIds.add(idBadge);
+              identifiers.push(srcName && srcId && srcName !== srcId ? `${srcName}: ${srcId}` : idBadge);
+            }
+
+            if (typeof src.description === "string" && src.description.trim()) {
+              const cleanDesc = stripHtmlTags(src.description);
+              if (cleanDesc && !descriptions.includes(cleanDesc)) {
+                descriptions.push(cleanDesc);
+              }
+            }
+
+            const linkLabel = srcName || srcId || "Reference";
+            for (const lk of ["link", "url", "advisory"]) {
+              addLink(src[lk], linkLabel);
+            }
+
+            const extra = src.links || src.references;
+            if (Array.isArray(extra)) {
+              for (const item of extra) {
+                if (item && typeof item === "object") {
+                  addLink(item.url || item.link, item.name || linkLabel);
+                } else {
+                  addLink(item, linkLabel);
+                }
+              }
+            }
+          }
+        }
+
+        const humanDescription = descriptions.length
+          ? descriptions.join(" ")
+          : `Known security advisory (${title}) affecting the detected version range.`;
+
+        return { humanDescription, links, identifiers };
+      }
+
+      function extractFixAndRange(comp, vuln) {
+        const op = vuln && typeof vuln.operator === "object" ? vuln.operator : {};
+        const unfixed = Boolean(op.unfixed);
+        const minVer = op.min_version || null;
+        const minOp = op.min_operator || null;
+        const maxVer = op.max_version || null;
+        const maxOp = op.max_operator || null;
+
+        let rangeLabel = "All / Unspecified versions";
+        if (minVer && maxVer) {
+          rangeLabel = `${minOp === "gt" ? ">" : ">="} ${minVer} and ${maxOp === "lt" ? "<" : "<="} ${maxVer}`;
+        } else if (maxVer) {
+          rangeLabel = `${maxOp === "lt" ? "<" : "<="} ${maxVer}`;
+        } else if (minVer) {
+          rangeLabel = `${minOp === "gt" ? ">" : ">="} ${minVer}`;
+        }
+
+        if (unfixed) {
+          return {
+            fixable: false,
+            rangeLabel,
+            recommendedFix: `No official patch released yet for ${comp.slug}. Disable/remove the component or apply WAF rules.`,
+          };
+        }
+
+        if (maxVer) {
+          const targetVer = maxOp === "lt" ? `version ${maxVer} or later` : `a release newer than ${maxVer}`;
+          return {
+            fixable: true,
+            rangeLabel,
+            recommendedFix: `Upgrade ${comp.slug} to ${targetVer}.`,
+          };
+        }
+
+        return {
+          fixable: true,
+          rangeLabel,
+          recommendedFix: `Review advisory and update ${comp.slug} to the latest stable version.`,
+        };
+      }
+
+      async function queryComponentVulns(comp) {
+        let endpoint = null;
+        if (comp.kind === "core" && comp.version) {
+          endpoint = `${API_BASE}/core/${encodeURIComponent(comp.version)}`;
+        } else if (comp.kind === "php" && comp.version) {
+          endpoint = `${API_BASE}/php/${encodeURIComponent(comp.version)}`;
+        } else if (comp.kind === "plugin") {
+          endpoint = `${API_BASE}/plugin/${encodeURIComponent(comp.slug)}`;
+        } else if (comp.kind === "theme") {
+          endpoint = `${API_BASE}/theme/${encodeURIComponent(comp.slug)}`;
+        }
+        if (!endpoint) return [];
+
+        const payload = await fetchWpVulnApi(endpoint);
+        if (!payload || payload.error || !payload.data) return [];
+
+        const rawVulns = Array.isArray(payload.data.vulnerability) ? payload.data.vulnerability : [];
+        const matched = [];
+
+        for (const v of rawVulns) {
+          if (!v || typeof v !== "object") continue;
+          const op = v.operator && typeof v.operator === "object" ? v.operator : {};
+          const minInc = op.min_operator !== "gt";
+          const maxInc = op.max_operator !== "lt";
+
+          if (versionInRange(comp.version, op.min_version, minInc, op.max_version, maxInc)) {
+            const title = String(v.name || v.title || "Unnamed vulnerability").trim();
+            const impact = extractImpactDetails(v);
+            const details = extractDescriptionSourcesAndLinks(v, title);
+            const fixInfo = extractFixAndRange(comp, v);
+
+            matched.push({
+              componentKind: comp.kind,
+              componentSlug: comp.slug,
+              installedVersion: comp.version || "Unknown",
+              title,
+              severity: impact.severity,
+              cvssScore: impact.cvssScore,
+              cvssVector: impact.cvssVector,
+              cvssVersion: impact.cvssVersion,
+              cwes: impact.cwes,
+              identifiers: details.identifiers,
+              description: details.humanDescription,
+              links: details.links,
+              affectedRange: fixInfo.rangeLabel,
+              fixable: fixInfo.fixable,
+              recommendedFix: fixInfo.recommendedFix,
+              rawPayload: v,
+            });
+          }
+        }
+
+        return matched;
+      }
+
+      function rankFindings(findings) {
+        return [...findings].sort((a, b) => {
+          const rankDiff = (SEVERITY_RANK[a.severity] ?? 5) - (SEVERITY_RANK[b.severity] ?? 5);
+          if (rankDiff !== 0) return rankDiff;
+
+          const scoreA = a.cvssScore !== null ? parseFloat(a.cvssScore) : -1;
+          const scoreB = b.cvssScore !== null ? parseFloat(b.cvssScore) : -1;
+          if (scoreB !== scoreA) return scoreB - scoreA;
+
+          const fixDiff = (a.fixable ? 0 : 1) - (b.fixable ? 0 : 1);
+          if (fixDiff !== 0) return fixDiff;
+
+          return a.componentSlug.localeCompare(b.componentSlug);
+        });
+      }
+
+      function generateMarkdownReport(report) {
+        const ranked = report.findings;
+        const counts = { critical: 0, high: 0, moderate: 0, low: 0, unknown: 0 };
+        for (const f of ranked) {
+          const bucket = Object.prototype.hasOwnProperty.call(counts, f.severity) ? f.severity : "unknown";
+          counts[bucket]++;
+        }
+        const fixableTotal = ranked.filter((f) => f.fixable).length;
+
+        const lines = [
+          "# WordPress Security Audit Report",
+          "",
+          `- **Target Site:** ${report.targetUrl}`,
+          `- **Scan Timestamp (UTC):** ${report.scannedAtUtc}`,
+          `- **WordPress Version:** \`${report.wordpressVersion}\``,
+          `- **PHP Version:** \`${report.phpVersion}\``,
+          `- **Detected Plugins:** ${report.plugins.length}`,
+          `- **Detected Themes:** ${report.themes.length}`,
+          `- **Total Issues Found:** ${ranked.length} (${fixableTotal} fixable)`,
+          "",
+          "## Severity Summary",
+          "",
+          "| Severity Level | Count | Priority |",
+          "| :--- | :---: | :--- |",
+          `| **Critical** (CVSS 9.0–10.0) | ${counts.critical} | Immediate action required |`,
+          `| **High** (CVSS 7.0–8.9) | ${counts.high} | Remediate urgently |`,
+          `| **Moderate** (CVSS 4.0–6.9) | ${counts.moderate} | Schedule prompt update |`,
+          `| **Low** (CVSS 0.1–3.9) | ${counts.low} | Routine maintenance window |`,
+          `| **Unknown** | ${counts.unknown} | Verify advisory & severity manually |`,
+          "",
+          "## Runtime & Core Versions",
+          "",
+          "| Component | Detected Version |",
+          "| :--- | :--- |",
+          `| WordPress Core | \`${report.wordpressVersion}\` |`,
+          `| PHP Runtime | \`${report.phpVersion}\` |`,
+          "",
+          "## Plugin & Theme Inventory",
+          "",
+        ];
+
+        const invItems = [...report.plugins, ...report.themes];
+        if (invItems.length) {
+          lines.push("| Type | Component Slug | Detected Version |", "| :--- | :--- | :--- |");
+          for (const item of invItems) {
+            lines.push(`| ${item.kind.toUpperCase()} | \`${item.slug}\` | \`${item.version || "Unknown"}\` |`);
+          }
+        } else {
+          lines.push("_No plugins or themes were publicly enumerated._");
+        }
+
+        lines.push("", "## Ranked Vulnerabilities & Recommended Fixes", "");
+
+        if (ranked.length) {
+          ranked.forEach((item, idx) => {
+            const sevLabel = item.severity.toUpperCase();
+            const scorePart = item.cvssScore ? ` (CVSS ${item.cvssScore})` : "";
+            const idPart = item.identifiers.length ? ` — ${item.identifiers.join(", ")}` : "";
+            const fixStatus = item.fixable ? "Fixable" : "Unpatched / Workaround Needed";
+
+            lines.push(
+              `### ${idx + 1}. [${sevLabel}${scorePart}] ${item.title}${idPart}`,
+              `- **Component:** \`${item.componentKind}\` / \`${item.componentSlug}\` (Installed: \`${item.installedVersion}\`, Affected: \`${item.affectedRange}\`)`,
+              `- **Fix Status:** ${fixStatus}`,
+            );
+            if (item.cvssVector) {
+              lines.push(`- **CVSS Vector:** \`${item.cvssVector}\``);
+            }
+            if (item.cwes.length) {
+              lines.push(`- **Weakness (CWE):** ${item.cwes.join(", ")}`);
+            }
+            lines.push(
+              `- **Description:** ${item.description}`,
+              `- **Recommended Fix:** ${item.recommendedFix}`,
+            );
+            if (item.links.length) {
+              const mdLinks = item.links.slice(0, 5).map((l) => `[${l.label}](${l.url})`).join(", ");
+              lines.push(`- **References:** ${mdLinks}`);
+            } else {
+              lines.push("- **References:** _No reference URL provided by API_");
+            }
+            lines.push("");
+          });
+        } else {
+          lines.push("_No vulnerabilities matched the detected components and versions._");
+        }
+
+        return lines.join("\n").trim() + "\n";
+      }
+
+      function renderReport(report) {
+        currentReport = report;
+        resultsRegion.style.display = "block";
+
+        const counts = { critical: 0, high: 0, moderate: 0, low: 0, unknown: 0 };
+        for (const f of report.findings) {
+          const bucket = Object.prototype.hasOwnProperty.call(counts, f.severity) ? f.severity : "unknown";
+          counts[bucket]++;
+        }
+        const fixableCount = report.findings.filter((f) => f.fixable).length;
+
+        summaryDomain.textContent = report.targetUrl;
+        summaryTimestamp.textContent = `Scanned at ${report.scannedAtUtc}`;
+
+        statTotalIssues.textContent = String(report.findings.length);
+        statFixableIssues.textContent = String(fixableCount);
+        statWpVersion.textContent = report.wordpressVersion;
+        statPhpVersion.textContent = report.phpVersion;
+
+        sevCriticalCount.textContent = String(counts.critical);
+        sevHighCount.textContent = String(counts.high);
+        sevModerateCount.textContent = String(counts.moderate);
+        sevLowCount.textContent = String(counts.low);
+        sevUnknownCount.textContent = String(counts.unknown);
+
+        tabVulnCount.textContent = String(report.findings.length);
+        tabInvCount.textContent = String(report.plugins.length + report.themes.length);
+
+        renderInventoryTable();
+        markdownReportOutput.textContent = generateMarkdownReport(report);
+        renderVulnerabilityList();
+      }
+
+      function renderInventoryTable() {
+        if (!currentReport) return;
+        const rows = [
+          ...(currentReport.wordpressVersion !== "Unknown"
+            ? [{ kind: "core", slug: "wordpress", version: currentReport.wordpressVersion }]
+            : []),
+          ...(currentReport.phpVersion !== "Unknown"
+            ? [{ kind: "php", slug: "php", version: currentReport.phpVersion }]
+            : []),
+          ...currentReport.plugins,
+          ...currentReport.themes,
+        ];
+
+        if (!rows.length) {
+          inventoryTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:1.25rem;">No plugins, themes, or runtime versions were publicly detected.</td></tr>`;
+          return;
+        }
+
+        inventoryTableBody.innerHTML = rows
+          .map((item) => {
+            const issueCount = currentReport.findings.filter(
+              (f) => f.componentKind === item.kind && f.componentSlug === item.slug
+            ).length;
+            return `
+              <tr>
+                <td><span class="tag">${escapeHtml(item.kind.toUpperCase())}</span></td>
+                <td><code>${escapeHtml(item.slug)}</code></td>
+                <td><code>${escapeHtml(item.version || "Unknown")}</code></td>
+                <td>${issueCount}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function renderVulnerabilityList() {
+        if (!currentReport) return;
+        const query = vulnSearchInput.value.trim().toLowerCase();
+        const sevFilter = severityFilterSelect.value;
+
+        let filtered = currentReport.findings;
+        if (sevFilter === "fixable") {
+          filtered = filtered.filter((f) => f.fixable);
+        } else if (sevFilter !== "all") {
+          filtered = filtered.filter((f) => f.severity === sevFilter);
+        }
+
+        if (query) {
+          filtered = filtered.filter((f) => {
+            const hay = [
+              f.title,
+              f.componentKind,
+              f.componentSlug,
+              f.severity,
+              f.cvssScore || "",
+              f.cvssVector || "",
+              f.description,
+              ...f.identifiers,
+              ...f.cwes,
+            ]
+              .join(" ")
+              .toLowerCase();
+            return hay.includes(query);
+          });
+        }
+
+        filteredCountLabel.textContent = `${filtered.length} issue${filtered.length === 1 ? "" : "s"} shown`;
+
+        if (!filtered.length) {
+          vulnList.innerHTML = `<div class="empty-msg">No vulnerabilities match the current filter.</div>`;
+          return;
+        }
+
+        vulnList.innerHTML = filtered
+          .map((item) => {
+            const sevClass = `sev-${item.severity in SEVERITY_RANK ? item.severity : "unknown"}`;
+            const cvssBadge = item.cvssScore
+              ? `<span class="tag ${sevClass}">CVSS ${escapeHtml(item.cvssScore)}${item.cvssVersion ? ` (${escapeHtml(item.cvssVersion)})` : ""}</span>`
+              : "";
+            const fixTag = item.fixable
+              ? `<span class="tag fix-yes">Fixable</span>`
+              : `<span class="tag fix-no">Unpatched</span>`;
+            const idTags = item.identifiers
+              .map((id) => `<span class="tag">${escapeHtml(id)}</span>`)
+              .join("");
+            const cweTags = item.cwes
+              .map((cwe) => `<span class="tag">${escapeHtml(cwe)}</span>`)
+              .join("");
+
+            const linksHtml = item.links.length
+              ? item.links
+                  .slice(0, 5)
+                  .map(
+                    (lnk) =>
+                      `<a class="ref-link" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.label)}</a>`
+                  )
+                  .join("")
+              : `<span style="font-size:0.8rem; color:var(--text-muted);">No reference link provided</span>`;
+
+            return `
+              <article class="session-card">
+                <div class="session-head">
+                  <div>
+                    <div class="session-title">${escapeHtml(item.title)}</div>
+                    <div class="session-sub">
+                      Component: <strong>${escapeHtml(item.componentKind)}/${escapeHtml(item.componentSlug)}</strong>
+                      &middot; Installed: <code>${escapeHtml(item.installedVersion)}</code>
+                      &middot; Affected: <code>${escapeHtml(item.affectedRange)}</code>
+                    </div>
+                  </div>
+                  <div class="session-meta">
+                    <span class="tag ${sevClass}">${escapeHtml(item.severity.toUpperCase())}</span>
+                    ${cvssBadge}
+                    ${fixTag}
+                    ${idTags}
+                    ${cweTags}
+                  </div>
+                </div>
+
+                <div class="session-stats">
+                  <div class="session-stat">
+                    <span class="profile-key-stat-label">Description</span>
+                    <div class="session-stat-text">${escapeHtml(item.description)}</div>
+                  </div>
+                  <div class="session-stat">
+                    <span class="profile-key-stat-label">Recommended Fix</span>
+                    <div class="session-stat-text"><strong>${escapeHtml(item.recommendedFix)}</strong></div>
+                    ${
+                      item.cvssVector
+                        ? `<div class="session-stat-mono" style="margin-top:0.25rem;">Vector: ${escapeHtml(item.cvssVector)}</div>`
+                        : ""
+                    }
+                  </div>
+                </div>
+
+                <div class="session-actions">
+                  <div class="session-actions-left">
+                    ${linksHtml}
+                  </div>
+                  <div class="session-actions-right">
+                    <button type="button" class="session-toggle">Raw API Data</button>
+                  </div>
+                </div>
+
+                <div class="session-details">
+                  <pre class="raw-pre">${escapeHtml(JSON.stringify(item.rawPayload, null, 2))}</pre>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      // Raw API Data toggle
+      vulnList.addEventListener("click", (e) => {
+        const btn = e.target.closest(".session-toggle");
+        if (!btn) return;
+        const card = btn.closest(".session-card");
+        const details = card.querySelector(".session-details");
+        const isOpen = details.classList.toggle("active");
+        btn.textContent = isOpen ? "Hide Raw Data" : "Raw API Data";
+      });
+
+      // Tab switching
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const tab = btn.dataset.tab;
+          panelVulnerabilities.style.display = tab === "vulnerabilities" ? "block" : "none";
+          panelInventory.style.display = tab === "inventory" ? "block" : "none";
+          panelMarkdown.style.display = tab === "markdown" ? "block" : "none";
+        });
+      });
+
+      vulnSearchInput.addEventListener("input", renderVulnerabilityList);
+      severityFilterSelect.addEventListener("change", renderVulnerabilityList);
+
+      document.getElementById("copyMdBtn").addEventListener("click", () => {
+        if (!currentReport) return;
+        const md = generateMarkdownReport(currentReport);
+        const ta = document.createElement("textarea");
+        ta.value = md;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          setStatus("Markdown report copied to clipboard.");
+        } catch (_) {
+          setStatus("Copy failed; select text inside the Markdown Report tab.", true);
+        }
+        document.body.removeChild(ta);
+      });
+
+      document.getElementById("downloadMdBtn").addEventListener("click", () => {
+        if (!currentReport) return;
+        const md = generateMarkdownReport(currentReport);
+        const hostSlug = currentReport.targetUrl.replace(/^https?:\/\//i, "").replace(/[^a-z0-9.-]+/gi, "_");
+        const filename = `wp-audit-${hostSlug || "report"}.md`;
+        const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      auditForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        let baseUrl;
+        try {
+          baseUrl = normalizeUrl(targetUrlInput.value);
+        } catch (err) {
+          setStatus(err.message, true);
+          return;
+        }
+
+        runAuditBtn.disabled = true;
+        try {
+          const discovery = await discoverTarget(baseUrl);
+          const allFindings = [];
+
+          for (let i = 0; i < discovery.components.length; i++) {
+            const comp = discovery.components[i];
+            setStatus(`Querying WPVulnerability API (${i + 1}/${discovery.components.length}): ${comp.kind}/${comp.slug} ...`);
+            const matches = await queryComponentVulns(comp);
+            allFindings.push(...matches);
+          }
+
+          const rankedFindings = rankFindings(allFindings);
+          const plugins = discovery.components.filter((c) => c.kind === "plugin");
+          const themes = discovery.components.filter((c) => c.kind === "theme");
+
+          const report = {
+            targetUrl: baseUrl,
+            scannedAtUtc: new Date().toISOString().replace("T", " ").replace(/\.\d+Z$/, " UTC"),
+            wordpressVersion: discovery.wpVersion || "Unknown",
+            phpVersion: discovery.phpVersion || "Unknown",
+            plugins,
+            themes,
+            findings: rankedFindings,
+          };
+
+          renderReport(report);
+          setStatus(`Completed scan of ${baseUrl}: ${discovery.components.length} component(s) checked, ${rankedFindings.length} issue(s) matched.`);
+        } catch (err) {
+          setStatus(`Audit failed: ${err.message || "Unexpected error"}`, true);
+        } finally {
+          runAuditBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
